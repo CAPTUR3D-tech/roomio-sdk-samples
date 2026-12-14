@@ -6,15 +6,15 @@ The code is in [`android-compose`](https://github.com/CAPTUR3D-tech/roomio-sdk-s
 
 ## Requirements
 
-- Android Studio Koala or later
+- Android Studio Meerkat (2024.3.1 Patch 1) or later
 - An ARCore-supported Android phone running Android 7.0 (API 24) or later, with a 64-bit (arm64) processor. The emulator cannot scan.
 
 ## Setup
 
-The app depends on `io.captur3d:roomio-sdk:0.0.16`, declared in `app/build.gradle.kts`. It comes from the Maven repository at `https://cdn.roomio.io/sdk/android/maven`, declared in `settings.gradle.kts`.
+The app depends on `io.captur3d:roomio-sdk:0.0.17`, declared in `app/build.gradle.kts`. It comes from the Maven repository at `https://cdn.roomio.io/sdk/android/maven`, declared in `settings.gradle.kts`.
 
 1. Open this folder in Android Studio.
-2. Replace `pk_test_replace_me` in `MainActivity.kt` with your publishable key.
+2. Replace `pk_test_replace_me` in `SampleApplication.kt` with your publishable key.
 3. Run on your phone.
 
 ## What it shows
@@ -22,6 +22,7 @@ The app depends on `io.captur3d:roomio-sdk:0.0.16`, declared in `app/build.gradl
 | Step | API |
 | --- | --- |
 | Configure the SDK | `Roomio.configure(context, publishableKey)` |
+| Skip app setup in the separate process scans run in | `Roomio.isWorkerProcess()` |
 | Check the device | `Roomio.isSupported(context)` |
 | Start a session | `Roomio.startScan(activity)` |
 | Show the camera | `RoomioScanView` in an `AndroidView`, with `bind(session)` |

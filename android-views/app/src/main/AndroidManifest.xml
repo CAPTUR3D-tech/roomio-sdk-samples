@@ -17,7 +17,8 @@
 
         <activity
             android:name=".ScanActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+            android:screenOrientation="portrait"
+            android:configChanges="uiMode|orientation|screenSize|screenLayout|smallestScreenSize" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

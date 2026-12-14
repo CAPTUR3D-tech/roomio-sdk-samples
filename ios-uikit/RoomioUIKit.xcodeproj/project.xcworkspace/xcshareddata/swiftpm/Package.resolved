@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/CAPTUR3D-tech/roomio-sdk-ios",
       "state" : {
-        "revision" : "5271f674152d49dc52f065acffd16d59fecaaf2d",
-        "version" : "0.0.16"
+        "revision" : "5230ada7c06c8efe1d878d4e9fad92d0579575db",
+        "version" : "0.0.17"
       }
     }
   ],

@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -35,26 +36,22 @@ fun ScanScreen(session: RoomioScanSession, onDone: (RoomioBundle?) -> Unit) {
     val showingDialog by session.isShowingDialog.collectAsState()
     var message by remember { mutableStateOf<String?>(null) }
 
-    fun close(bundle: RoomioBundle?) {
-        session.close()
-        onDone(bundle)
-    }
-
     LaunchedEffect(session) { session.start() }
+    DisposableEffect(session) { onDispose { session.close() } }
 
     LaunchedEffect(state) {
         when (state) {
             RoomioScanState.Finished -> try {
-                close(session.export())
+                onDone(session.export())
             } catch (error: RoomioError) {
                 message = error.message
             }
-            RoomioScanState.Cancelled -> close(null)
+            RoomioScanState.Cancelled -> onDone(null)
             else -> Unit
         }
     }
 
-    BackHandler { close(null) }
+    BackHandler { onDone(null) }
 
     Box(Modifier.fillMaxSize()) {
         AndroidView(

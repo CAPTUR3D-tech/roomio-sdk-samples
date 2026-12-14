@@ -13,7 +13,7 @@ The code is in [`react-native`](https://github.com/CAPTUR3D-tech/roomio-sdk-samp
 
 ## Setup
 
-The app depends on `@roomio/react-native-sdk` 0.0.16 from `https://cdn.roomio.io/sdk/react-native/0.0.16/roomio-react-native-sdk-0.0.16.tgz`, declared in `package.json`. Its Android SDK comes from `https://cdn.roomio.io/sdk/android/maven`.
+The app depends on `@roomio/react-native-sdk` 0.0.17 from `https://cdn.roomio.io/sdk/react-native/0.0.17/roomio-react-native-sdk-0.0.17.tgz`, declared in `package.json`. Its Android SDK comes from `https://cdn.roomio.io/sdk/android/maven`.
 
 1. Install this app's packages at the versions it was tested with, from this folder:
 
@@ -66,3 +66,4 @@ These are the changes this app makes to the React Native template, which your ap
 | iOS 17 deployment target | `ios/Podfile` and the Xcode project |
 | arm64 only (`reactNativeArchitectures=arm64-v8a`) | `android/gradle.properties` |
 | Maven repository for the Android SDK (`https://cdn.roomio.io/sdk/android/maven`) | `android/build.gradle` |
+| Skip app setup in the separate process scans run in (`RoomioReactNative.isWorkerProcess()`) | `android/app/src/main/java/com/roomioexample/MainApplication.kt` |

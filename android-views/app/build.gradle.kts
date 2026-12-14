@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "io.captur3d.roomio.sample.views"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.captur3d.roomio.sample.views"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
         ndk { abiFilters += "arm64-v8a" }
@@ -33,7 +33,7 @@ android {
 }
 
 dependencies {
-    implementation("io.captur3d:roomio-sdk:0.0.16")
+    implementation("io.captur3d:roomio-sdk:0.0.17")
 
     implementation("androidx.activity:activity-ktx:1.9.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.3")

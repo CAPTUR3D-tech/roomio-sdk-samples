@@ -26,6 +26,7 @@ class ScanActivity : AppCompatActivity() {
 
     private var exportError: String? = null
     private var export: Job? = null
+    private var released = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,6 +56,11 @@ class ScanActivity : AppCompatActivity() {
         }
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        if (::session.isInitialized) release()
+    }
+
     private fun render() {
         val state = session.state.value
         val covered = session.isShowingOnboarding.value || session.isShowingDialog.value
@@ -80,10 +86,16 @@ class ScanActivity : AppCompatActivity() {
 
     private fun close(bundle: RoomioBundle?) {
         if (isFinishing) return
-        scanView.unbind(session)
-        session.close()
+        release()
         setResult(RESULT_OK, Intent().putExtra(EXTRA_FILE, bundle?.file?.path))
         finish()
+    }
+
+    private fun release() {
+        if (released) return
+        released = true
+        scanView.unbind(session)
+        session.close()
     }
 
     companion object {
